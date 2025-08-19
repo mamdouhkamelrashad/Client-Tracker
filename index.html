@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق متابعة العملاء</title>
+    <meta name="theme-color" content="#2c3e50">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/main.min.css' rel='stylesheet' />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --text-color: #212529;
+            --card-border-color: rgba(0, 0, 0, 0.125);
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark-mode {
+            --primary-color: #4da6ff;
+            --secondary-color: #adb5bd;
+            --background-color: #121212;
+            --surface-color: #1e1e1e;
+            --text-color: #e0e0e0;
+            --card-border-color: #444444;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Almarai', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .navbar,
+        .sidebar,
+        .card,
+        .modal-content,
+        .form-control,
+        .form-select,
+        .list-group-item {
+            background-color: var(--surface-color);
+            color: var(--text-color);
+            border-color: var(--card-border-color);
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .navbar {
+            box-shadow: var(--shadow);
+        }
+
+        .navbar .nav-link {
+            color: var(--text-color);
+        }
+
+        .navbar .nav-link.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .dashboard-card {
+            box-shadow: var(--shadow);
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-chart-container {
+            height: 350px;
+            background-color: var(--surface-color);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .client-item-card {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--card-border-color);
+        }
+
+        .client-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .region-card-header {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .region-card-header:hover {
+            background-color: var(--background-color);
+        }
+
+        .region-card-header h4 {
+            color: var(--primary-color);
+        }
+
+        .planner-region-group {
+            margin-bottom: 1rem;
+            border: 1px solid var(--card-border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--surface-color);
+        }
+
+        .planner-region-header {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1.25rem;
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--card-border-color);
+        }
+
+        .planner-region-header:hover {
+            background-color: var(--background-color);
+        }
+
+        .planner-client-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.25rem;
+        }
+
+        .planner-client-item label {
+            flex-grow: 1;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        .client-info-item {
+            margin-bottom: 0.5rem;
+        }
+        .client-info-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Page Enhancements */
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #198754 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--surface-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            animation-duration: 0.8s;
+        }
+        .login-card-title {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        .login-card .form-control {
+            border-radius: 10px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .login-card .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        /* FullCalendar Customization */
+        .fc .fc-toolbar-title {
+            font-family: 'Almarai', sans-serif;
+        }
+        .fc-event {
+            cursor: pointer;
+            font-size: 0.8em;
+            text-align: right;
+            border-radius: 4px;
+        }
+        .fc-event-main {
+            padding: 2px 4px;
+        }
+        .fc-daygrid-event-dot {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading-overlay" class="position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-75 d-flex justify-content-center align-items-center" style="z-index: 1050;">
+        <div class="text-center text-white">
+            <div class="spinner-border mb-3" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p id="loading-message">يتم تحميل البيانات...</p>
+        </div>
+    </div>
+
+    <div id="app-container" class="d-none">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="#" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">
+                    <i class="fas fa-bars d-lg-none me-2"></i>
+                    <i class="fas fa-chart-line d-none d-lg-block me-2"></i>
+                    <span id="page-title">اللوحة الرئيسية</span>
+                </a>
+                <div class="d-flex align-items-center">
+                    <div class="form-check form-switch me-3 d-flex align-items-center">
+                        <label class="form-check-label ms-2" for="darkModeSwitchMobile"><i class="fas fa-moon"></i></label>
+                        <input class="form-check-input" type="checkbox" id="darkModeSwitchMobile">
+                    </div>
+                    <a href="#" id="logoutBtn" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="d-none d-md-inline ms-1">خروج</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="offcanvas offcanvas-end bg-light sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+            <div class="offcanvas-header justify-content-end pb-0">
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column p-0">
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-page="dashboard" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            اللوحة الرئيسية
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="clients" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-users me-2"></i>
+                            إدارة العملاء
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="issues" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            المشاكل
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="calendar" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            التقويم
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="visits-planner" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-map-marked-alt me-2"></i>
+                            مخطط الزيارات
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="reports" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            التقارير
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="data-management" data-bs-dismiss="offcanvas">
+                            <i class="fas fa-database me-2"></i>
+                            إدارة البيانات
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-auto p-3 d-none d-lg-block">
+                    <div class="form-check form-switch d-flex align-items-center">
+                        <label class="form-check-label" for="darkModeSwitchDesktop">الوضع الليلي</label>
+                        <input class="form-check-input ms-3" type="checkbox" id="darkModeSwitchDesktop">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="container-fluid p-3 p-lg-4" style="margin-top: 70px;">
+            <div id="dashboard-page" class="page-content active">
+                <div class="row text-center mb-5">
+                    <div class="col-md-3 mb-3">
+                        <div class="dashboard-card card bg-primary text-white">
+                            <div class="card-body">
+                                <h3 id="totalClientsCount">0</h3>
+                                <p class="mb-0">إجمالي العملاء</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="dashboard-card card bg-success text-white">
+                            <div class="card-body">
+                                <h3 id="completedVisitsCount">0</h3>
+                                <p class="mb-0">إجمالي الزيارات</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="dashboard-card card bg-warning text-white">
+                            <div class="card-body">
+                                <h3 id="pendingClientsCount">0</h3>
+                                <p class="mb-0">عملاء بزيارات معلقة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="dashboard-card card bg-danger text-white">
+                            <div class="card-body">
+                                <h3 id="issueClientsCount">0</h3>
+                                <p class="mb-0">عملاء لديهم مشكلة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="admin-dashboard-section" class="hidden">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="dashboard-chart-container">
+                                <h5 class="text-center mb-3">توزيع العملاء حسب المنطقة</h5>
+                                <canvas id="regionsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="dashboard-chart-container">
+                                <h5 class="text-center mb-3">حالة العملاء</h5>
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <div class="card p-3">
+                                <h5 class="text-center mb-3">ملخص أداء الموظفين</h5>
+                                <canvas id="employeeVisitsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="employee-dashboard-section" class="hidden">
+                    <div class="row text-center mb-5">
+                        <div class="col-md-4 mb-3">
+                            <div class="dashboard-card card bg-primary text-white">
+                                <div class="card-body">
+                                    <h3 id="employeeTotalVisits">0</h3>
+                                    <p class="mb-0">إجمالي زياراتي</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="dashboard-card card bg-success text-white">
+                                <div class="card-body">
+                                    <h3 id="employeeVisitsThisMonth">0</h3>
+                                    <p class="mb-0">زيارات هذا الشهر</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="dashboard-card card bg-danger text-white">
+                                <div class="card-body">
+                                    <h3 id="employeeIssues">0</h3>
+                                    <p class="mb-0">مشاكل قمت بزيارتها</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card p-3">
+                            <h5 class="text-center mb-3">ملخص آخر الزيارات</h5>
+                            <ul id="latestVisitsList" class="list-group list-group-flush">
+                                <li class="list-group-item text-center text-muted">لا توجد زيارات حديثة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="clients-page" class="page-content hidden">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex flex-grow-1 me-2">
+                        <input type="text" id="searchClientInput" class="form-control me-2" placeholder="بحث باسم العميل، العنوان، المنطقة...">
+                        <button class="btn btn-primary btn-hover-effect" id="searchClientBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <button class="btn btn-success btn-hover-effect" data-bs-toggle="modal" data-bs-target="#addClientModal">
+                        <i class="fas fa-plus me-1"></i>
+                        <span class="d-none d-md-inline">إضافة عميل</span>
+                    </button>
+                </div>
+                <div class="d-flex justify-content-start mb-3 gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="expandAllBtn"><i class="fas fa-expand"></i> توسيع الكل</button>
+                    <button class="btn btn-outline-secondary btn-sm" id="collapseAllBtn"><i class="fas fa-compress"></i> طي الكل</button>
+                </div>
+                <div id="clients-list" class="row">
+                    </div>
+            </div>
+
+            <div id="issues-page" class="page-content hidden">
+                <h2 class="mb-4">المشاكل المعلقة</h2>
+                <div id="issues-list" class="row">
+                    </div>
+            </div>
+
+            <div id="calendar-page" class="page-content hidden">
+                <div class="card p-4">
+                    <div id='calendar'></div>
+                </div>
+            </div>
+
+            <div id="visits-planner-page" class="page-content hidden">
+                <h2 class="mb-4">مخطط الزيارات</h2>
+                <div class="card p-3 mb-3">
+                    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between mb-3 gap-2">
+                        <div class="flex-grow-1 w-100 me-md-2">
+                            <label for="planner-region-select" class="form-label visually-hidden">اختر المناطق</label>
+                            <select id="planner-region-select" class="selectpicker form-control" multiple data-actions-box="true" data-live-search="true" title="اختر المناطق"></select>
+                        </div>
+                        <div class="d-flex w-100 w-md-auto gap-2">
+                            <button class="btn btn-success btn-hover-effect w-100" id="generateMultiRouteBtn">
+                                <i class="fas fa-route me-1"></i>
+                                إنشاء مسار مجمع
+                            </button>
+                            <button class="btn btn-info btn-hover-effect w-100" id="generateIndividualLinksBtn">
+                                <i class="fas fa-link me-1"></i>
+                                إنشاء روابط فردية
+                            </button>
+                        </div>
+                    </div>
+                    <div id="select-all-btn-container" class="text-start mt-2 hidden">
+                        <button class="btn btn-sm btn-outline-primary" id="selectAllClientsBtn">
+                            <i class="fas fa-check-square me-1"></i>
+                            تحديد الكل
+                        </button>
+                    </div>
+                </div>
+                <div id="generatedLinksContainer" class="mb-4">
+                    </div>
+                <div id="planner-client-list-container" class="row">
+                    </div>
+            </div>
+
+            <div id="reports-page" class="page-content hidden">
+                <h2 class="mb-4">التقارير</h2>
+                <div class="card p-3 mb-4">
+                    <h5 class="card-title">إحصائيات التقرير</h5>
+                    <div class="row text-center mt-3">
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 bg-light rounded-3">
+                                <h4 id="summary-total-visits">0</h4>
+                                <p class="mb-0">إجمالي الزيارات</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 bg-light rounded-3">
+                                <h4 id="summary-unique-clients">0</h4>
+                                <p class="mb-0">عميل تمت زيارتهم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-3 mb-4">
+                    <h5 class="card-title">تصفية البيانات</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="report-client-filter" class="form-label">العميل</label>
+                            <select id="report-client-filter" class="selectpicker form-control" data-live-search="true" title="كل العملاء"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="report-region-filter" class="form-label">المنطقة</label>
+                            <select id="report-region-filter" class="selectpicker form-control" multiple data-actions-box="true" data-live-search="true" title="كل المناطق"></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="report-type-filter" class="form-label">نوع الزيارة</label>
+                            <select id="report-type-filter" class="selectpicker form-control" multiple data-actions-box="true" title="كل الأنواع">
+                                <option value="support">دعم فني</option>
+                                <option value="training">تدريب</option>
+                                <option value="issue">مشكلة</option>
+                                <option value="resolved">تم حل مشكلة</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="report-period" class="form-label">الفترة الزمنية</label>
+                            <select id="report-period" class="form-select">
+                                <option value="all">كل الأوقات</option>
+                                <option value="weekly">هذا الأسبوع</option>
+                                <option value="monthly" selected>هذا الشهر</option>
+                                <option value="custom">فترة مخصصة</option>
+                            </select>
+                        </div>
+                        <div class="col-12 hidden" id="custom-date-fields">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="start-date" class="form-label">من تاريخ</label>
+                                    <input type="text" id="start-date" class="form-control" placeholder="YYYY-MM-DD">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="end-date" class="form-label">إلى تاريخ</label>
+                                    <input type="text" id="end-date" class="form-control" placeholder="YYYY-MM-DD">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-3 table-responsive">
+                    <table id="reports-table" class="table table-striped table-hover nowrap" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>العميل</th>
+                                <th>المنطقة</th>
+                                <th>تاريخ الزيارة</th>
+                                <th>نوع الزيارة</th>
+                                <th>الملاحظات</th>
+                                <th>الموظف</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>الإجمالي</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th id="totalVisitsFooter">0</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div id="data-management-page" class="page-content hidden">
+                <h2 class="mb-4">إدارة البيانات والمستخدمين</h2>
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card p-4 h-100">
+                            <h5 class="card-title">استيراد وتصدير العملاء</h5>
+                            <div class="mb-3">
+                                <label for="excelFileInput" class="form-label">استيراد من Excel</label>
+                                <input type="file" id="excelFileInput" class="form-control" accept=".xlsx, .xls">
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-hover-effect" id="importExcelBtn">
+                                    <i class="fas fa-file-import me-1"></i> استيراد البيانات
+                                </button>
+                                <button class="btn btn-success btn-hover-effect" id="exportExcelBtn">
+                                    <i class="fas fa-file-export me-1"></i> تصدير العملاء
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-4">
+                        <div class="card p-4 h-100">
+                            <h5 class="card-title">إدارة المستخدمين (الموظفين)</h5>
+                            <div class="mb-3 d-flex justify-content-between align-items-center">
+                                <button class="btn btn-sm btn-info btn-hover-effect" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                                    <i class="fas fa-user-plus me-1"></i> إضافة موظف جديد
+                                </button>
+                            </div>
+                            <ul id="usersList" class="list-group">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card p-4 bg-danger text-white">
+                            <h5 class="card-title">منطقة الخطر</h5>
+                            <p>مسح جميع البيانات المخزنة في التطبيق. هذا الإجراء لا يمكن التراجع عنه.</p>
+                            <button class="btn btn-light text-danger btn-hover-effect" id="clearAllDataBtn">
+                                <i class="fas fa-trash-alt me-1"></i> مسح جميع البيانات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="login-page" class="login-container">
+        <div class="login-card animate__animated animate__fadeInDown">
+            <h3 class="text-center mb-4 login-card-title">تسجيل الدخول</h3>
+            <div class="mb-3">
+                <label for="usernameInput" class="form-label">اسم المستخدم</label>
+                <input type="text" class="form-control" id="usernameInput" placeholder="ادخل اسم المستخدم">
+            </div>
+            <div class="mb-3">
+                <label for="passwordInput" class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="passwordInput" placeholder="ادخل كلمة المرور">
+            </div>
+            <button id="loginBtn" class="btn btn-primary w-100 btn-hover-effect">تسجيل الدخول</button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addClientModalLabel">إضافة عميل جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addClientForm">
+                        <div class="mb-3">
+                            <label for="clientName" class="form-label">اسم العميل <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="clientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="branchName" class="form-label">اسم الفرع</label>
+                            <input type="text" class="form-control" id="branchName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientAddress" class="form-label">العنوان <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="clientAddress" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientRegion" class="form-label">المنطقة <span class="text-danger">*</span></label>
+                            <select id="clientRegion" class="form-select selectpicker" data-live-search="true" title="اختر منطقة..." required>
+                                </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientMapLink" class="form-label">رابط Google Maps</label>
+                            <input type="url" class="form-control" id="clientMapLink">
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientPhone" class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="clientPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="clientEmail" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="clientEmail">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="addClientBtn">حفظ العميل</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="clientDetailsModal" tabindex="-1" aria-labelledby="clientDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="clientDetailsModalLabel">تفاصيل العميل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 border-end">
+                            <h5 class="text-primary mb-3" id="detailsClientName">اسم العميل</h5>
+                            <p class="client-info-item"><i class="fas fa-code-branch me-2"></i> الفرع: <span id="detailsBranchName"></span></p>
+                            <p class="client-info-item"><i class="fas fa-map-marker-alt me-2"></i> العنوان: <span id="detailsAddress"></span></p>
+                            <p class="client-info-item"><i class="fas fa-globe me-2"></i> المنطقة: <span id="detailsRegion"></span></p>
+                            <p class="client-info-item"><i class="fas fa-phone me-2"></i> الهاتف: <span id="detailsPhone"></span></p>
+                            <p class="client-info-item"><i class="fas fa-envelope me-2"></i> البريد: <span id="detailsEmail"></span></p>
+                            <p class="client-info-item" id="mapLinkItem"><i class="fas fa-map-marked-alt me-2"></i> الخريطة: <a id="detailsMapLink" href="#" target="_blank">عرض على الخريطة</a></p>
+                            
+                            <hr class="my-3">
+                            <h6 class="mb-2">ملخص الزيارات</h6>
+                            <p>إجمالي الزيارات: <span id="summaryTotalVisits">0</span></p>
+                            <p>آخر زيارة: <span id="summaryLastVisit"></span></p>
+                            <p>أنواع الزيارات: <span id="summaryVisitTypes"></span></p>
+                            
+                            <div class="d-flex gap-2 mt-3">
+                                <button class="btn btn-secondary btn-sm" id="editClientBtnModal"><i class="fas fa-edit me-1"></i> تعديل</button>
+                                <button class="btn btn-danger btn-sm" id="deleteClientBtnModal"><i class="fas fa-trash-alt me-1"></i> حذف</button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <ul class="nav nav-tabs" id="detailsTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="history-tab" data-bs-toggle="tab" data-bs-target="#visit-history" type="button" role="tab" aria-controls="visit-history" aria-selected="true">سجل الزيارات</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="add-visit-tab" data-bs-toggle="tab" data-bs-target="#add-visit" type="button" role="tab" aria-controls="add-visit" aria-selected="false">إضافة زيارة</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-3">
+                                <div class="tab-pane fade show active" id="visit-history" role="tabpanel" aria-labelledby="history-tab">
+                                    <ul id="detailsVisitHistory" class="list-group list-group-flush">
+                                        </ul>
+                                </div>
+                                <div class="tab-pane fade" id="add-visit" role="tabpanel" aria-labelledby="add-visit-tab">
+                                    <form id="addVisitForm">
+                                        <input type="hidden" id="addVisitClientId">
+                                        <div class="mb-3">
+                                            <label for="visitDate" class="form-label">تاريخ الزيارة <span class="text-danger">*</span></label>
+                                            <input type="text" id="visitDate" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="visitType" class="form-label">نوع الزيارة <span class="text-danger">*</span></label>
+                                            <select id="visitType" class="form-select" required>
+                                                <option value="support">دعم فني</option>
+                                                <option value="training">تدريب</option>
+                                                <option value="issue">مشكلة</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="visitNotes" class="form-label">الملاحظات</label>
+                                            <textarea id="visitNotes" class="form-control" rows="3"></textarea>
+                                        </div>
+                                    </form>
+                                    <div class="d-flex justify-content-end">
+                                        <button type="button" class="btn btn-primary" id="saveVisitBtn">حفظ الزيارة</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="editClientModal" tabindex="-1" aria-labelledby="editClientModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editClientModalLabel">تعديل بيانات العميل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editClientForm">
+                        <input type="hidden" id="editClientId">
+                        <div class="mb-3">
+                            <label for="editClientName" class="form-label">اسم العميل <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editClientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editBranchName" class="form-label">اسم الفرع</label>
+                            <input type="text" class="form-control" id="editBranchName">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editClientAddress" class="form-label">العنوان <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editClientAddress" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editClientRegion" class="form-label">المنطقة <span class="text-danger">*</span></label>
+                            <select id="editClientRegion" class="form-select selectpicker" data-live-search="true" title="اختر منطقة..." required>
+                                </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editClientMapLink" class="form-label">رابط Google Maps</label>
+                            <input type="url" class="form-control" id="editClientMapLink">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editClientPhone" class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="editClientPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editClientEmail" class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="editClientEmail">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="updateClientBtn">حفظ التغييرات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addUserModalLabel">إضافة موظف جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addUserForm">
+                        <div class="mb-3">
+                            <label for="newUserName" class="form-label">اسم الموظف <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="newUserName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newUserUsername" class="form-label">اسم المستخدم <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="newUserUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newUserPassword" class="form-label">كلمة المرور <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="newUserPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newUserRegion" class="form-label">مناطق العمل <span class="text-danger">*</span></label>
+                            <select id="newUserRegion" class="form-select selectpicker" multiple data-actions-box="true" data-live-search="true" title="اختر المناطق" required>
+                                </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="addUserBtn">حفظ الموظف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="manageUserModal" tabindex="-1" aria-labelledby="manageUserModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="manageUserModalLabel">تعديل بيانات الموظف</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="manageUserForm">
+                        <input type="hidden" id="manageUserId">
+                        <div class="mb-3">
+                            <label for="manageUserName" class="form-label">اسم الموظف <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="manageUserName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="manageUserUsername" class="form-label">اسم المستخدم <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="manageUserUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="manageUserPassword" class="form-label">كلمة المرور (اتركها فارغة لعدم التغيير)</label>
+                            <input type="password" class="form-control" id="manageUserPassword">
+                        </div>
+                        <div class="mb-3">
+                            <label for="manageUserRegions" class="form-label">مناطق العمل <span class="text-danger">*</span></label>
+                            <select id="manageUserRegions" class="form-select selectpicker" multiple data-actions-box="true" data-live-search="true" title="اختر المناطق" required>
+                                </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" id="saveUserChangesBtn">حفظ التغييرات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/3.0.0/js/dataTables.responsive.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.0.2/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tippy.js@6"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+
+    <script>
+        /*
+        * =============================================
+        * Enhanced Customer Follow-up Application
+        * Version: 2.6
+        * Author: Your Code Expert
+        * Description: Merged and refined code with Calendar integration and UI enhancements.
+        * =============================================
+        */
+
+        // Global variables for data storage and state management
+        const localStorageKeys = {
+            clients: 'clientsData',
+            visits: 'visitsData',
+            users: 'usersData',
+            loggedInUser: 'loggedInUser',
+            darkMode: 'darkMode'
+        };
+
+        let clients = [];
+        let visits = [];
+        let users = [];
+        let myCharts = {}; // Object to hold chart instances
+        let reportsTable; // DataTable instance
+        let calendar; // FullCalendar instance
+
+        const appContainer = document.getElementById('app-container');
+        const loginPage = document.getElementById('login-page');
+        const pages = document.querySelectorAll('.page-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const loadingOverlay = document.getElementById('loading-overlay');
+
+        // =============================================
+        //   Helper Functions & Utilities
+        // =============================================
+
+        function showLoading(message = 'يتم تحميل البيانات...') {
+            document.getElementById('loading-message').textContent = message;
+            loadingOverlay.classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            loadingOverlay.classList.add('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            Toastify({
+                text: message,
+                duration: 3000,
+                gravity: 'bottom',
+                position: 'center',
+                style: {
+                    background: type === 'success' ? '#198754' : type === 'warning' ? '#ffc107' : type === 'danger' ? '#dc3545' : '#0d6efd'
+                }
+            }).showToast();
+        }
+
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function getVisitTypeText(type) {
+            const textMap = { 'support': 'دعم فني', 'training': 'تدريب', 'issue': 'مشكلة', 'resolved': 'تم حل مشكلة' };
+            return textMap[type] || 'غير معروف';
+        }
+
+        function getVisitBadgeColor(type) {
+            const colorMap = { 'support': 'primary', 'training': 'success', 'issue': 'danger', 'resolved': 'warning' };
+            return colorMap[type] || 'secondary';
+        }
+
+        // =============================================
+        //   Authentication & User Management
+        // =============================================
+
+        function initializeUsers() {
+            const defaultUsers = [
+                { id: 'admin1', name: 'المدير العام', username: 'admin', password: '123', role: 'admin' },
+                { id: 'emp1', name: 'الموظف الأول', username: 'emp1', password: '123', role: 'employee', regions: ['منطقة 1', 'منطقة 2'] }
+            ];
+            if (!localStorage.getItem(localStorageKeys.users)) {
+                localStorage.setItem(localStorageKeys.users, JSON.stringify(defaultUsers));
+                users = defaultUsers;
+            } else {
+                users = JSON.parse(localStorage.getItem(localStorageKeys.users));
+            }
+        }
+
+        function login(username, password) {
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                localStorage.setItem(localStorageKeys.loggedInUser, JSON.stringify(user));
+                showToast(`مرحباً بك يا ${user.name}!`, 'success');
+                initAppContent();
+            } else {
+                showToast("اسم المستخدم أو كلمة المرور غير صحيحة.", 'danger');
+            }
+        }
+
+        function checkUser() {
+            const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+            if (!loggedInUser) {
+                appContainer.classList.add('d-none');
+                loginPage.classList.remove('d-none');
+                return null;
+            }
+            appContainer.classList.remove('d-none');
+            loginPage.classList.add('d-none');
+            return loggedInUser;
+        }
+
+        function renderUserSpecificUI(user) {
+            navLinks.forEach(link => link.parentElement.classList.remove('hidden'));
+            if (user.role !== 'admin') {
+                document.querySelector('[data-page="data-management"]').parentElement.classList.add('hidden');
+                document.querySelector('[data-page="reports"]').parentElement.classList.add('hidden');
+            } else {
+                document.querySelector('[data-page="data-management"]').parentElement.classList.remove('hidden');
+                document.querySelector('[data-page="reports"]').parentElement.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem(localStorageKeys.loggedInUser);
+            showToast('تم تسجيل الخروج بنجاح.', 'info');
+            window.location.reload();
+        }
+
+        // =============================================
+        //   Data Management & Synchronization
+        // =============================================
+
+        function saveData() {
+            localStorage.setItem(localStorageKeys.clients, JSON.stringify(clients));
+            localStorage.setItem(localStorageKeys.visits, JSON.stringify(visits));
+            localStorage.setItem(localStorageKeys.users, JSON.stringify(users));
+        }
+
+        function loadData() {
+            clients = JSON.parse(localStorage.getItem(localStorageKeys.clients)) || [];
+            visits = JSON.parse(localStorage.getItem(localStorageKeys.visits)) || [];
+            users = JSON.parse(localStorage.getItem(localStorageKeys.users)) || [];
+        }
+
+        function syncRegions() {
+            const allRegions = [...new Set(clients.map(c => c.region))].sort();
+
+            const elementsToUpdate = [
+                'clientRegion',
+                'editClientRegion',
+                'report-region-filter',
+                'planner-region-select',
+                'newUserRegion',
+                'manageUserRegions'
+            ];
+
+            const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+            const availableRegions = loggedInUser.role === 'admin' ? allRegions : loggedInUser.regions;
+
+            elementsToUpdate.forEach(id => {
+                const selectElement = document.getElementById(id);
+                if (selectElement) {
+                    const isMultiple = selectElement.multiple;
+                    selectElement.innerHTML = '';
+                    if (!isMultiple) {
+                        selectElement.innerHTML += `<option value="">اختر منطقة...</option>`;
+                    }
+                    availableRegions.forEach(region => {
+                        selectElement.innerHTML += `<option value="${region}">${region}</option>`;
+                    });
+                }
+            });
+
+            $('.selectpicker').selectpicker('refresh');
+        }
+
+        // =============================================
+        //   Excel Import/Export
+        // =============================================
+
+        function importFromExcel(file) {
+            showLoading('يتم استيراد البيانات...');
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    const data = new Uint8Array(event.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                    if (json.length < 2) {
+                        showToast('الملف فارغ أو لا يحتوي على بيانات.', 'danger');
+                        hideLoading();
+                        return;
+                    }
+
+                    const headers = json[0].map(h => (h || '').trim());
+                    const dataRows = json.slice(1);
+                    let importedCount = 0;
+
+                    const newClients = dataRows.map(row => {
+                        const client = { id: generateUUID() };
+                        const requiredHeadersMap = {
+                            'اسم العميل': 'clientName', 'العميل': 'clientName',
+                            'اسم الفرع': 'branchName', 'الفرع': 'branchName',
+                            'العنوان': 'address',
+                            'المنطقة': 'region',
+                            'رابط جوجل': 'mapLink', 'رابط خرائط': 'mapLink', 'google map link': 'mapLink',
+                            'هاتف': 'phone', 'رقم الهاتف': 'phone',
+                            'ايميل': 'email', 'البريد الإلكتروني': 'email'
+                        };
+
+                        for (const [excelHeader, dataKey] of Object.entries(requiredHeadersMap)) {
+                            const headerIndex = headers.findIndex(h => h.trim().toLowerCase() === excelHeader.toLowerCase());
+                            if (headerIndex > -1) {
+                                client[dataKey] = row[headerIndex] || '';
+                            }
+                        }
+
+                        if (client.clientName && client.address && client.region) {
+                            const isDuplicate = clients.some(c => c.clientName === client.clientName && c.region === client.region);
+                            if (!isDuplicate) {
+                                importedCount++;
+                                return client;
+                            }
+                        }
+                        return null;
+                    }).filter(c => c !== null);
+
+                    clients = [...clients, ...newClients];
+                    saveData();
+                    showToast(`تم استيراد ${importedCount} عميل جديد بنجاح.`, 'success');
+                } catch (error) {
+                    console.error(error);
+                    showToast('حدث خطأ أثناء قراءة الملف. تأكد من أن التنسيق صحيح.', 'danger');
+                }
+                hideLoading();
+                initAppContent();
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // =============================================
+        //   UI Rendering & Page Management
+        // =============================================
+
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+
+            navLinks.forEach(link => link.classList.remove('active'));
+            document.querySelector(`[data-page="${pageId.replace('-page', '')}"]`).classList.add('active');
+
+            const pageTitleMap = {
+                'dashboard-page': 'اللوحة الرئيسية', 'clients-page': 'إدارة العملاء', 'issues-page': 'المشاكل',
+                'calendar-page': 'التقويم', 'visits-planner-page': 'مخطط الزيارات', 'reports-page': 'التقارير',
+                'data-management-page': 'إدارة البيانات'
+            };
+            document.getElementById('page-title').textContent = pageTitleMap[pageId] || '';
+        }
+
+        function renderDashboardPage() {
+            const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+
+            document.getElementById('admin-dashboard-section').classList.toggle('hidden', loggedInUser.role !== 'admin');
+            document.getElementById('employee-dashboard-section').classList.toggle('hidden', loggedInUser.role !== 'employee');
+
+            // Global dashboard stats
+            document.getElementById('totalClientsCount').textContent = clients.length;
+            document.getElementById('completedVisitsCount').textContent = visits.length;
+            document.getElementById('issueClientsCount').textContent = clients.filter(c => visits.some(v => v.clientId === c.id && v.visitType === 'issue')).length;
+            document.getElementById('pendingClientsCount').textContent = clients.length - visits.filter(v => new Date(v.date).getMonth() === new Date().getMonth()).length;
+
+            if (loggedInUser.role === 'admin') {
+                renderAdminDashboard();
+            } else {
+                renderEmployeeDashboard(loggedInUser);
+            }
+
+            // Latest visits list (common for both roles)
+            const latestVisitsList = document.getElementById('latestVisitsList');
+            latestVisitsList.innerHTML = '';
+            const allVisits = visits.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            if (allVisits.length > 0) {
+                allVisits.forEach(v => {
+                    const client = clients.find(c => c.id === v.clientId);
+                    const user = users.find(u => u.id === v.employeeId);
+                    if (client && user) {
+                        const visitItem = document.createElement('li');
+                        visitItem.className = `list-group-item d-flex justify-content-between align-items-center`;
+                        visitItem.innerHTML = `<span><i class="fas fa-calendar-alt me-2"></i> ${v.date} - ${client.clientName}</span><span class="badge bg-secondary">${user.name}</span>`;
+                        latestVisitsList.appendChild(visitItem);
+                    }
+                });
+            } else {
+                latestVisitsList.innerHTML = `<li class="list-group-item text-center text-muted">لا توجد زيارات حديثة.</li>`;
+            }
+        }
+
+        function renderAdminDashboard() {
+            // Destroy previous chart instances to prevent duplicates
+            for (const chartId in myCharts) {
+                if (myCharts[chartId]) myCharts[chartId].destroy();
+            }
+
+            const regionsCount = clients.reduce((acc, c) => { acc[c.region] = (acc[c.region] || 0) + 1; return acc; }, {});
+            const regionColors = generateChartColors(Object.keys(regionsCount).length);
+            myCharts.regionsChart = new Chart(document.getElementById('regionsChart'), { type: 'pie', data: { labels: Object.keys(regionsCount), datasets: [{ data: Object.values(regionsCount), backgroundColor: regionColors }] } });
+
+            const visitTypesCount = visits.reduce((acc, v) => { acc[v.visitType] = (acc[v.visitType] || 0) + 1; return acc; }, {});
+            const visitTypesLabels = Object.keys(visitTypesCount).map(getVisitTypeText);
+            const visitTypesColors = Object.keys(visitTypesCount).map(getVisitBadgeColor).map(color => {
+                const colorMap = { 'primary': '#0d6efd', 'success': '#198754', 'warning': '#ffc107', 'danger': '#dc3545', 'secondary': '#6c757d' };
+                return colorMap[color];
+            });
+            myCharts.statusChart = new Chart(document.getElementById('statusChart'), { type: 'doughnut', data: { labels: visitTypesLabels, datasets: [{ data: Object.values(visitTypesCount), backgroundColor: visitTypesColors }] } });
+
+            const employeeVisitsCount = users.filter(u => u.role === 'employee').reduce((acc, u) => { acc[u.name] = visits.filter(v => v.employeeId === u.id).length; return acc; }, {});
+            const employeeColors = generateChartColors(Object.keys(employeeVisitsCount).length);
+            myCharts.employeeVisitsChart = new Chart(document.getElementById('employeeVisitsChart'), { type: 'bar', data: { labels: Object.keys(employeeVisitsCount), datasets: [{ label: 'عدد الزيارات', data: Object.values(employeeVisitsCount), backgroundColor: employeeColors }] } });
+        }
+
+        function renderEmployeeDashboard(user) {
+            const employeeVisits = visits.filter(v => v.employeeId === user.id);
+            document.getElementById('employeeTotalVisits').textContent = employeeVisits.length;
+            document.getElementById('employeeVisitsThisMonth').textContent = employeeVisits.filter(v => new Date(v.date).getMonth() === new Date().getMonth()).length;
+            document.getElementById('employeeIssues').textContent = employeeVisits.filter(v => v.visitType === 'issue').length;
+        }
+
+        function renderClientsPage(filteredClients = null) {
+            const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+            const clientsList = document.getElementById('clients-list');
+            clientsList.innerHTML = '';
+            syncRegions();
+
+            const clientsForUser = loggedInUser.role === 'admin' ? (filteredClients || clients) : (filteredClients || clients).filter(c => loggedInUser.regions.includes(c.region));
+
+            const groupedClients = clientsForUser.reduce((acc, client) => {
+                if (!acc[client.region]) acc[client.region] = [];
+                acc[client.region].push(client);
+                return acc;
+            }, {});
+
+            for (const region in groupedClients) {
+                const regionCard = document.createElement('div');
+                regionCard.className = 'col-12 mb-4';
+                regionCard.innerHTML = `
+                    <div class="card">
+                        <div class="card-header region-card-header" data-bs-toggle="collapse" data-bs-target="#collapse-${region.replace(/\s/g, '-')}" aria-expanded="true">
+                            <h4 class="mb-0"><i class="fas fa-globe me-2"></i> ${region}</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div id="collapse-${region.replace(/\s/g, '-')}" class="collapse show">
+                            <div class="card-body">
+                                <div class="row" id="clients-in-${region.replace(/\s/g, '-')}"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                clientsList.appendChild(regionCard);
+
+                const clientsInRegion = document.getElementById(`clients-in-${region.replace(/\s/g, '-')}`);
+                groupedClients[region].forEach(client => {
+                    const clientCard = document.createElement('div');
+                    clientCard.className = 'col-md-6 col-lg-4 mb-3';
+                    clientCard.innerHTML = `
+                        <div class="card client-item-card" data-client-id="${client.id}">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">${client.clientName}</h5>
+                                <p class="card-text mb-1"><i class="fas fa-code-branch me-2"></i> ${client.branchName || 'غير محدد'}</p>
+                                <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i> ${client.address || 'غير محدد'}</p>
+                                ${client.mapLink || client.address ? `<a href="${client.mapLink ? client.mapLink : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(client.address)}`}" target="_blank" class="btn btn-sm btn-outline-secondary mt-2"><i class="fas fa-map-marked-alt me-1"></i> عرض على الخريطة</a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    clientsInRegion.appendChild(clientCard);
+                });
+            }
+
+            $('#clients-list').on('click', '.client-item-card', function(e) {
+                if (!$(e.target).is('a')) {
+                    const clientId = $(this).data('clientId');
+                    const client = clients.find(c => c.id === clientId);
+                    if (client) {
+                        renderClientDetails(client);
+                        new bootstrap.Modal(document.getElementById('clientDetailsModal')).show();
+                    }
+                }
+            });
+        }
+
+        function renderClientDetails(client) {
+            document.getElementById('detailsClientName').textContent = client.clientName;
+            document.getElementById('detailsBranchName').textContent = client.branchName || 'غير محدد';
+            document.getElementById('detailsAddress').textContent = client.address || 'غير محدد';
+            document.getElementById('detailsRegion').textContent = client.region || 'غير محدد';
+            document.getElementById('detailsPhone').textContent = client.phone || 'غير متوفر';
+            document.getElementById('detailsEmail').textContent = client.email || 'غير متوفر';
+            document.getElementById('mapLinkItem').classList.toggle('hidden', !client.mapLink);
+            if(client.mapLink) document.getElementById('detailsMapLink').href = client.mapLink;
+
+            const clientVisits = visits.filter(v => v.clientId === client.id);
+            document.getElementById('summaryTotalVisits').textContent = clientVisits.length;
+            if (clientVisits.length > 0) {
+                const lastVisit = clientVisits.sort((a, b) => new Date(b.date) - new Date(a.date))[0];
+                document.getElementById('summaryLastVisit').textContent = lastVisit.date;
+                const visitTypes = [...new Set(clientVisits.map(v => getVisitTypeText(v.visitType)))].join(', ');
+                document.getElementById('summaryVisitTypes').textContent = visitTypes;
+            } else {
+                document.getElementById('summaryLastVisit').textContent = 'لا توجد';
+                document.getElementById('summaryVisitTypes').textContent = 'لا توجد';
+            }
+
+            const detailsVisitHistory = document.getElementById('detailsVisitHistory');
+            detailsVisitHistory.innerHTML = '';
+            if (clientVisits.length > 0) {
+                clientVisits.forEach(v => {
+                    const employee = users.find(u => u.id === v.employeeId);
+                    const visitItem = document.createElement('li');
+                    visitItem.className = `list-group-item d-flex justify-content-between align-items-center visit-history-item`;
+                    visitItem.innerHTML = `
+                        <div>
+                            <strong>${getVisitTypeText(v.visitType)}:</strong> ${v.notes || 'لا يوجد ملاحظات'}
+                            <p class="mb-0 text-muted" style="font-size: 0.8em;"><i class="fas fa-calendar-alt"></i> ${v.date} - <i class="fas fa-user-circle"></i> ${employee ? employee.name : 'غير معروف'}</p>
+                        </div>
+                    `;
+                    detailsVisitHistory.appendChild(visitItem);
+                });
+            } else {
+                detailsVisitHistory.innerHTML = `<li class="list-group-item text-center text-muted">لا توجد زيارات سابقة.</li>`;
+            }
+
+            document.getElementById('addVisitClientId').value = client.id;
+            document.getElementById('editClientId').value = client.id;
+            document.getElementById('editClientName').value = client.clientName;
+            document.getElementById('editBranchName').value = client.branchName;
+            document.getElementById('editClientAddress').value = client.address;
+            document.getElementById('editClientMapLink').value = client.mapLink;
+            document.getElementById('editClientPhone').value = client.phone;
+            document.getElementById('editClientEmail').value = client.email;
+            document.getElementById('editClientRegion').value = client.region;
+            $('.selectpicker').selectpicker('refresh');
+        }
+
+        function renderIssuesPage() {
+            const issuesList = document.getElementById('issues-list');
+            issuesList.innerHTML = '';
+            const clientsWithIssues = clients.filter(c => visits.some(v => v.clientId === c.id && v.visitType === 'issue'));
+
+            if (clientsWithIssues.length > 0) {
+                clientsWithIssues.forEach(client => {
+                    const issueVisits = visits.filter(v => v.clientId === client.id && v.visitType === 'issue').sort((a, b) => new Date(b.date) - new Date(a.date));
+                    const latestIssueVisit = issueVisits[0];
+                    const issueCard = document.createElement('div');
+                    issueCard.className = 'col-md-6 mb-4';
+                    issueCard.innerHTML = `
+                        <div class="card issue-card client-item-card" data-client-id="${client.id}">
+                            <div class="card-body">
+                                <h5 class="card-title text-danger"><i class="fas fa-exclamation-circle me-2"></i> ${client.clientName}</h5>
+                                <p class="card-text mb-1"><i class="fas fa-map-marker-alt me-2"></i> ${client.address}</p>
+                                <p class="card-text text-muted" style="font-size: 0.9em;">
+                                    <strong>آخر مشكلة:</strong> ${latestIssueVisit.notes || 'لا يوجد ملاحظات'}
+                                    <br>
+                                    <i class="fas fa-calendar-alt me-1"></i> ${latestIssueVisit.date}
+                                </p>
+                                ${client.mapLink ? `<a href="${client.mapLink}" target="_blank" class="btn btn-sm btn-outline-danger mt-2"><i class="fas fa-map-marked-alt me-1"></i> عرض على الخريطة</a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    issuesList.appendChild(issueCard);
+                });
+
+                $('#issues-list').on('click', '.client-item-card', function(e) {
+                    if (!$(e.target).is('a')) {
+                        const clientId = $(this).data('clientId');
+                        const client = clients.find(c => c.id === clientId);
+                        if (client) {
+                            renderClientDetails(client);
+                            new bootstrap.Modal(document.getElementById('clientDetailsModal')).show();
+                        }
+                    }
+                });
+            } else {
+                issuesList.innerHTML = `<div class="col-12"><div class="alert alert-info text-center">لا توجد مشاكل معلقة حاليًا.</div></div>`;
+            }
+        }
+
+        function renderCalendarPage() {
+            if (calendar) {
+                calendar.destroy();
+            }
+
+            const events = visits.map(v => {
+                const client = clients.find(c => c.id === v.clientId);
+                const user = users.find(u => u.id === v.employeeId);
+                const visitTypeText = getVisitTypeText(v.visitType);
+                const visitColor = getVisitBadgeColor(v.visitType);
+                
+                return {
+                    title: `${client ? client.clientName : 'عميل محذوف'} - ${visitTypeText}`,
+                    start: v.date,
+                    color: `var(--bs-${visitColor})`,
+                    extendedProps: {
+                        visit: v,
+                        client: client,
+                        user: user
+                    }
+                };
+            });
+
+            const calendarEl = document.getElementById('calendar');
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'ar',
+                dir: 'rtl',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                buttonText: {
+                    today: 'اليوم',
+                    month: 'شهر',
+                    week: 'أسبوع',
+                    day: 'يوم'
+                },
+                events: events,
+                eventClick: function(info) {
+                    const { visit, client, user } = info.event.extendedProps;
+                    const detailsModal = new bootstrap.Modal(document.getElementById('clientDetailsModal'));
+                    if (client) {
+                        renderClientDetails(client);
+                    } else {
+                        // Handle case where client is deleted
+                        document.getElementById('detailsClientName').textContent = 'عميل محذوف';
+                        document.getElementById('detailsVisitHistory').innerHTML = `<li class="list-group-item">معلومات العميل غير متوفرة.</li>`;
+                    }
+                    detailsModal.show();
+                },
+                eventDidMount: function(info) {
+                    const visit = info.event.extendedProps.visit;
+                    const client = info.event.extendedProps.client;
+                    const user = info.event.extendedProps.user;
+                    tippy(info.el, {
+                        content: `
+                            <p class="m-0"><strong>${client ? client.clientName : 'عميل محذوف'}</strong></p>
+                            <p class="m-0">${getVisitTypeText(visit.visitType)}</p>
+                            <p class="m-0">الملاحظات: ${visit.notes || 'لا يوجد'}</p>
+                            <p class="m-0">الموظف: ${user ? user.name : 'غير معروف'}</p>
+                        `,
+                        allowHTML: true,
+                        theme: 'light-border',
+                        interactive: true,
+                        hideOnClick: true,
+                    });
+                }
+            });
+            calendar.render();
+        }
+
+        function renderVisitsPlannerPage() {
+            syncRegions();
+
+            const plannerClientListContainer = document.getElementById('planner-client-list-container');
+            const plannerRegionSelect = document.getElementById('planner-region-select');
+            const selectAllBtnContainer = document.getElementById('select-all-btn-container');
+            const selectAllClientsBtn = document.getElementById('selectAllClientsBtn');
+
+            plannerRegionSelect.addEventListener('change', () => {
+                const selectedRegions = Array.from(plannerRegionSelect.selectedOptions).map(option => option.value);
+                renderPlannerClients(selectedRegions);
+                selectAllBtnContainer.classList.toggle('hidden', selectedRegions.length !== 1);
+            });
+
+            selectAllClientsBtn.addEventListener('click', () => {
+                const checkboxes = document.querySelectorAll('#planner-client-list-container input[type="checkbox"]');
+                checkboxes.forEach(cb => cb.checked = true);
+            });
+
+            function renderPlannerClients(selectedRegions) {
+                plannerClientListContainer.innerHTML = '';
+                if (selectedRegions.length === 0) {
+                    plannerClientListContainer.innerHTML = `<div class="alert alert-info text-center mt-3">يرجى اختيار منطقة واحدة أو أكثر.</div>`;
+                    return;
+                }
+
+                const groupedClients = clients.filter(c => selectedRegions.includes(c.region)).reduce((acc, client) => {
+                    if (!acc[client.region]) acc[client.region] = [];
+                    acc[client.region].push(client);
+                    return acc;
+                }, {});
+
+                for (const region in groupedClients) {
+                    const regionGroup = document.createElement('div');
+                    regionGroup.className = 'planner-region-group';
+                    regionGroup.innerHTML = `
+                        <div class="planner-region-header" data-bs-toggle="collapse" data-bs-target="#planner-collapse-${region.replace(/\s/g, '-')}" aria-expanded="true">
+                            <span>${region}</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div id="planner-collapse-${region.replace(/\s/g, '-')}" class="collapse show">
+                            <div class="list-group" id="planner-clients-in-${region.replace(/\s/g, '-')}" style="list-style: none; padding: 0;"></div>
+                        </div>
+                    `;
+                    plannerClientListContainer.appendChild(regionGroup);
+
+                    const clientsInRegionList = document.getElementById(`planner-clients-in-${region.replace(/\s/g, '-')}`);
+                    groupedClients[region].forEach(client => {
+                        const clientItem = document.createElement('div');
+                        clientItem.className = 'planner-client-item list-group-item';
+                        clientItem.innerHTML = `
+                            <input type="checkbox" id="planner-client-${client.id}" data-map-link="${client.mapLink || ''}" data-address="${client.address}">
+                            <label for="planner-client-${client.id}" class="me-2">${client.clientName} - ${client.address}</label>
+                            ${client.mapLink ? `<a href="${client.mapLink}" target="_blank" class="btn btn-sm btn-outline-secondary ms-auto"><i class="fas fa-map-marked-alt"></i></a>` : ''}
+                        `;
+                        clientsInRegionList.appendChild(clientItem);
+                    });
+                }
+            }
+
+            renderPlannerClients(Array.from(plannerRegionSelect.selectedOptions).map(o => o.value));
+        }
+
+        function renderReportsPage() {
+            syncRegions();
+
+            const reportClientFilter = document.getElementById('report-client-filter');
+            reportClientFilter.innerHTML = `<option value="">كل العملاء</option>`;
+            clients.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = c.clientName;
+                reportClientFilter.appendChild(option);
+            });
+            $('.selectpicker').selectpicker('refresh');
+
+            const flatpickrConfig = {
+                locale: 'ar',
+                altInput: true,
+                altFormat: 'Y-m-d',
+                dateFormat: 'Y-m-d',
+            };
+            flatpickr('#start-date', flatpickrConfig);
+            flatpickr('#end-date', flatpickrConfig);
+
+            document.getElementById('report-period').addEventListener('change', (e) => {
+                document.getElementById('custom-date-fields').classList.toggle('hidden', e.target.value !== 'custom');
+            });
+
+            if (reportsTable) {
+                reportsTable.destroy();
+            }
+
+            reportsTable = $('#reports-table').DataTable({
+                responsive: true,
+                destroy: true,
+                dom: 'Bfrtip',
+                buttons: [
+                    { extend: 'excelHtml5', text: 'Excel', exportOptions: { columns: ':not(:last-child)' } },
+                    { extend: 'print', text: 'طباعة', exportOptions: { columns: ':not(:last-child)' } }
+                ],
+                language: { url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/ar.json' },
+                createdRow: function (row, data) {
+                    const visitType = data[3]; // Visit type is the 4th column
+                    if (visitType === 'مشكلة') {
+                        $(row).addClass('table-danger');
+                    }
+                }
+            });
+
+            function updateReportsTable() {
+                const clientId = document.getElementById('report-client-filter').value;
+                const selectedRegions = $('#report-region-filter').val();
+                const selectedTypes = $('#report-type-filter').val();
+                const period = document.getElementById('report-period').value;
+                const startDate = document.getElementById('start-date').value;
+                const endDate = document.getElementById('end-date').value;
+
+                let filteredVisits = visits;
+                if (clientId) filteredVisits = filteredVisits.filter(v => v.clientId === clientId);
+                if (selectedRegions.length > 0) {
+                    filteredVisits = filteredVisits.filter(v => {
+                        const client = clients.find(c => c.id === v.clientId);
+                        return client && selectedRegions.includes(client.region);
+                    });
+                }
+                if (selectedTypes.length > 0) filteredVisits = filteredVisits.filter(v => selectedTypes.includes(v.visitType));
+                
+                // Filter by date period
+                const now = new Date();
+                const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+                const endOfThisMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+                const startOfThisWeek = new Date(now.setDate(now.getDate() - now.getDay()));
+                
+                filteredVisits = filteredVisits.filter(v => {
+                    const visitDate = new Date(v.date);
+                    if (period === 'monthly') {
+                        return visitDate >= startOfThisMonth && visitDate <= endOfThisMonth;
+                    } else if (period === 'weekly') {
+                        return visitDate >= startOfThisWeek;
+                    } else if (period === 'custom' && startDate && endDate) {
+                        return visitDate >= new Date(startDate) && visitDate <= new Date(endDate);
+                    }
+                    return true;
+                });
+
+                reportsTable.clear();
+                let totalVisitsCount = 0;
+                filteredVisits.forEach(v => {
+                    const client = clients.find(c => c.id === v.clientId);
+                    const employee = users.find(u => u.id === v.employeeId);
+                    if (client && employee) {
+                        reportsTable.row.add([
+                            client.clientName,
+                            client.region,
+                            v.date,
+                            getVisitTypeText(v.visitType),
+                            v.notes,
+                            employee.name
+                        ]);
+                        totalVisitsCount++;
+                    }
+                });
+                reportsTable.draw();
+
+                document.getElementById('summary-total-visits').textContent = totalVisitsCount;
+                document.getElementById('summary-unique-clients').textContent = new Set(filteredVisits.map(v => v.clientId)).size;
+                document.getElementById('totalVisitsFooter').textContent = totalVisitsCount;
+            }
+
+            $('#report-client-filter, #report-region-filter, #report-type-filter, #report-period, #start-date, #end-date').on('change', updateReportsTable);
+            updateReportsTable();
+        }
+
+        function renderDataManagementPage() {
+            const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+            if (loggedInUser.role !== 'admin') {
+                showPage('dashboard-page');
+                return;
+            }
+            syncRegions();
+            renderUsersList();
+        }
+
+        function renderUsersList() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            users.forEach(user => {
+                const userItem = document.createElement('li');
+                userItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+                userItem.innerHTML = `
+                    <div>
+                        <strong>${user.name}</strong> (${user.role === 'admin' ? 'مدير' : 'موظف'})
+                        <br>
+                        <small class="text-muted">المناطق: ${user.regions && user.regions.length > 0 ? user.regions.join(', ') : 'غير محدد'}</small>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-info edit-user-btn" data-id="${user.id}"><i class="fas fa-edit"></i></button>
+                        ${user.role !== 'admin' ? `<button class="btn btn-sm btn-danger delete-user-btn" data-id="${user.id}"><i class="fas fa-trash-alt"></i></button>` : ''}
+                    </div>
+                `;
+                usersList.appendChild(userItem);
+            });
+
+            document.querySelectorAll('.edit-user-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    const user = users.find(u => u.id === userId);
+                    if (user) {
+                        document.getElementById('manageUserId').value = user.id;
+                        document.getElementById('manageUserName').value = user.name;
+                        document.getElementById('manageUserUsername').value = user.username;
+                        document.getElementById('manageUserPassword').value = '';
+                        $('#manageUserRegions').val(user.regions || []).selectpicker('refresh');
+                        new bootstrap.Modal(document.getElementById('manageUserModal')).show();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.delete-user-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const userId = btn.dataset.id;
+                    if (confirm('هل أنت متأكد من حذف هذا الموظف؟')) {
+                        users = users.filter(u => u.id !== userId);
+                        saveData();
+                        showToast('تم حذف الموظف بنجاح.', 'success');
+                        renderUsersList();
+                    }
+                });
+            });
+        }
+
+        // =============================================
+        //   Event Listeners
+        // =============================================
+
+        function setupEventListeners() {
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                const username = document.getElementById('usernameInput').value;
+                const password = document.getElementById('passwordInput').value;
+                login(username, password);
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = e.target.dataset.page + '-page';
+                    showPage(pageId);
+                    if (pageId === 'dashboard-page') renderDashboardPage();
+                    if (pageId === 'clients-page') renderClientsPage();
+                    if (pageId === 'issues-page') renderIssuesPage();
+                    if (pageId === 'calendar-page') renderCalendarPage();
+                    if (pageId === 'visits-planner-page') renderVisitsPlannerPage();
+                    if (pageId === 'reports-page') renderReportsPage();
+                    if (pageId === 'data-management-page') renderDataManagementPage();
+                });
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            // Client Page
+            document.getElementById('addClientBtn').addEventListener('click', () => {
+                const clientName = document.getElementById('clientName').value;
+                const branchName = document.getElementById('branchName').value;
+                const clientAddress = document.getElementById('clientAddress').value;
+                const clientRegion = document.getElementById('clientRegion').value;
+                const clientMapLink = document.getElementById('clientMapLink').value;
+                const clientPhone = document.getElementById('clientPhone').value;
+                const clientEmail = document.getElementById('clientEmail').value;
+
+                if (clientName && clientAddress && clientRegion) {
+                    clients.push({ id: generateUUID(), clientName, branchName, address: clientAddress, region: clientRegion, mapLink: clientMapLink, phone: clientPhone, email: clientEmail });
+                    saveData();
+                    showToast('تمت إضافة العميل بنجاح.', 'success');
+                    renderClientsPage();
+                    bootstrap.Modal.getInstance(document.getElementById('addClientModal')).hide();
+                    document.getElementById('addClientForm').reset();
+                } else {
+                    showToast('الرجاء إدخال اسم العميل والعنوان والمنطقة.', 'warning');
+                }
+            });
+
+            document.getElementById('searchClientInput').addEventListener('input', () => {
+                const searchTerm = document.getElementById('searchClientInput').value.toLowerCase();
+                const filteredClients = clients.filter(c =>
+                    c.clientName.toLowerCase().includes(searchTerm) ||
+                    (c.address && c.address.toLowerCase().includes(searchTerm)) ||
+                    (c.region && c.region.toLowerCase().includes(searchTerm))
+                );
+                renderClientsPage(filteredClients);
+            });
+            document.getElementById('searchClientBtn').addEventListener('click', () => {
+                const searchTerm = document.getElementById('searchClientInput').value.toLowerCase();
+                const filteredClients = clients.filter(c =>
+                    c.clientName.toLowerCase().includes(searchTerm) ||
+                    (c.address && c.address.toLowerCase().includes(searchTerm)) ||
+                    (c.region && c.region.toLowerCase().includes(searchTerm))
+                );
+                renderClientsPage(filteredClients);
+            });
+
+            // Modals
+            $('#clientDetailsModal').on('click', '#editClientBtnModal', () => {
+                bootstrap.Modal.getInstance(document.getElementById('clientDetailsModal')).hide();
+                new bootstrap.Modal(document.getElementById('editClientModal')).show();
+            });
+
+            document.getElementById('updateClientBtn').addEventListener('click', () => {
+                const clientId = document.getElementById('editClientId').value;
+                const newClientName = document.getElementById('editClientName').value;
+                const newBranchName = document.getElementById('editBranchName').value;
+                const newClientAddress = document.getElementById('editClientAddress').value;
+                const newClientRegion = document.getElementById('editClientRegion').value;
+                const newClientMapLink = document.getElementById('editClientMapLink').value;
+                const newClientPhone = document.getElementById('editClientPhone').value;
+                const newClientEmail = document.getElementById('editClientEmail').value;
+
+                if (newClientName && newClientAddress && newClientRegion) {
+                    const clientIndex = clients.findIndex(c => c.id === clientId);
+                    if (clientIndex !== -1) {
+                        clients[clientIndex] = {
+                            ...clients[clientIndex],
+                            clientName: newClientName,
+                            branchName: newBranchName,
+                            address: newClientAddress,
+                            region: newClientRegion,
+                            mapLink: newClientMapLink,
+                            phone: newClientPhone,
+                            email: newClientEmail
+                        };
+                        saveData();
+                        showToast('تم تعديل بيانات العميل بنجاح.', 'success');
+                        bootstrap.Modal.getInstance(document.getElementById('editClientModal')).hide();
+                        renderClientsPage();
+                    }
+                } else {
+                    showToast('الرجاء إدخال اسم العميل والعنوان والمنطقة.', 'warning');
+                }
+            });
+
+            document.getElementById('deleteClientBtnModal').addEventListener('click', () => {
+                const clientId = document.getElementById('editClientId').value;
+                if (confirm('هل أنت متأكد من حذف هذا العميل؟ سيتم حذف جميع زياراته أيضًا.')) {
+                    clients = clients.filter(c => c.id !== clientId);
+                    visits = visits.filter(v => v.clientId !== clientId);
+                    saveData();
+                    showToast('تم حذف العميل بنجاح.', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('clientDetailsModal')).hide();
+                    renderClientsPage();
+                }
+            });
+
+            document.getElementById('saveVisitBtn').addEventListener('click', () => {
+                const clientId = document.getElementById('addVisitClientId').value;
+                const visitDate = document.getElementById('visitDate').value;
+                const visitType = document.getElementById('visitType').value;
+                const visitNotes = document.getElementById('visitNotes').value;
+                const loggedInUser = JSON.parse(localStorage.getItem(localStorageKeys.loggedInUser));
+
+                if (clientId && visitDate && visitType && loggedInUser) {
+                    visits.push({ id: generateUUID(), clientId, date: visitDate, visitType, notes: visitNotes, employeeId: loggedInUser.id });
+                    saveData();
+                    showToast('تم حفظ الزيارة بنجاح.', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('clientDetailsModal')).hide();
+                    renderClientsPage(); // Refresh to show new visit count
+                    renderDashboardPage(); // Refresh dashboard
+                } else {
+                    showToast('الرجاء إدخال جميع البيانات المطلوبة.', 'warning');
+                }
+            });
+
+            document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+                if (confirm('هل أنت متأكد من مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                    localStorage.clear();
+                    initApp();
+                    showToast('تم مسح جميع البيانات بنجاح.', 'danger');
+                }
+            });
+
+            // Planner Page
+            document.getElementById('generateMultiRouteBtn').addEventListener('click', () => {
+                const selectedCheckboxes = document.querySelectorAll('#planner-client-list-container input[type="checkbox"]:checked');
+                const selectedClients = Array.from(selectedCheckboxes).map(cb => {
+                    const clientId = cb.id.replace('planner-client-', '');
+                    return clients.find(c => c.id === clientId);
+                }).filter(client => client && (client.mapLink || client.address));
+
+                const generatedLinksContainer = document.getElementById('generatedLinksContainer');
+
+                if (selectedClients.length > 1) {
+                    const origin = selectedClients[0].mapLink ? selectedClients[0].mapLink.split('?q=')[1] : encodeURIComponent(selectedClients[0].address);
+                    const destination = selectedClients[selectedClients.length - 1].mapLink ? selectedClients[selectedClients.length - 1].mapLink.split('?q=')[1] : encodeURIComponent(selectedClients[selectedClients.length - 1].address);
+
+                    const waypoints = selectedClients.slice(1, -1).map(c => {
+                        return c.mapLink ? `via:${c.mapLink.split('?q=')[1]}` : `via:${encodeURIComponent(c.address)}`;
+                    }).join('/');
+
+                    const routeUrl = `https://www.google.com/maps/dir/${origin}/${waypoints ? waypoints + '/' : ''}${destination}`;
+
+                    generatedLinksContainer.innerHTML = `
+                        <div class="alert alert-success mt-3" role="alert">
+                            <p>تم إنشاء رابط المسار. اضغط لفتح الخريطة:</p>
+                            <a href="${routeUrl}" target="_blank" class="btn btn-primary"><i class="fas fa-map-marked-alt me-1"></i> فتح على خرائط جوجل</a>
+                        </div>
+                    `;
+                } else if (selectedClients.length === 1) {
+                     const client = selectedClients[0];
+                     const link = client.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(client.address)}`;
+                     generatedLinksContainer.innerHTML = `
+                        <div class="alert alert-info mt-3" role="alert">
+                            <p>تم اختيار عميل واحد فقط، تم إنشاء رابط مباشر:</p>
+                            <a href="${link}" target="_blank" class="btn btn-primary"><i class="fas fa-map-marked-alt me-1"></i> فتح على خرائط جوجل</a>
+                        </div>
+                     `;
+                } else {
+                    showToast('يجب اختيار عميل واحد على الأقل لإنشاء مسار.', 'warning');
+                    generatedLinksContainer.innerHTML = '';
+                }
+            });
+
+            document.getElementById('generateIndividualLinksBtn').addEventListener('click', () => {
+                const selectedClients = Array.from(document.querySelectorAll('#planner-client-list-container input[type="checkbox"]:checked'));
+                const generatedLinksContainer = document.getElementById('generatedLinksContainer');
+
+                if (selectedClients.length > 0) {
+                    const linksHtml = selectedClients.map(cb => {
+                        const client = clients.find(c => c.id === cb.id.replace('planner-client-', ''));
+                        if (client && (client.mapLink || client.address)) {
+                            const link = client.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(client.address)}`;
+                            return `<li class="list-group-item">${client.clientName}: <a href="${link}" target="_blank" class="alert-link text-break">${client.mapLink ? 'عرض على الخريطة' : 'بحث على الخريطة'}</a></li>`;
+                        }
+                        return '';
+                    }).filter(l => l).join('');
+
+                    if (linksHtml) {
+                        generatedLinksContainer.innerHTML = `
+                            <div class="card mt-3">
+                                <div class="card-header">روابط فردية للعملاء المختارين</div>
+                                <ul class="list-group list-group-flush">${linksHtml}</ul>
+                            </div>
+                        `;
+                    } else {
+                        generatedLinksContainer.innerHTML = `<div class="alert alert-warning mt-3">العملاء المختارون لا يملكون روابط خرائط أو عناوين.</div>`;
+                    }
+                } else {
+                    showToast('يجب اختيار عميل واحد على الأقل لإنشاء الروابط.', 'warning');
+                    generatedLinksContainer.innerHTML = '';
+                }
+            });
+
+            // Excel Import/Export
+            document.getElementById('importExcelBtn').addEventListener('click', () => {
+                const fileInput = document.getElementById('excelFileInput');
+                if (fileInput.files.length > 0) {
+                    importFromExcel(fileInput.files[0]);
+                } else {
+                    showToast('الرجاء اختيار ملف Excel أولاً.', 'warning');
+                }
+            });
+
+            // Dark Mode
+            document.getElementById('darkModeSwitchDesktop').addEventListener('change', handleDarkModeSwitch);
+            document.getElementById('darkModeSwitchMobile').addEventListener('change', handleDarkModeSwitch);
+
+            // Add User
+            document.getElementById('addUserBtn').addEventListener('click', () => {
+                const name = document.getElementById('newUserName').value;
+                const username = document.getElementById('newUserUsername').value;
+                const password = document.getElementById('newUserPassword').value;
+                const regions = $('#newUserRegion').val();
+
+                if (name && username && password && regions.length > 0) {
+                    if (users.some(u => u.username === username)) {
+                        showToast('اسم المستخدم هذا موجود بالفعل.', 'danger');
+                        return;
+                    }
+                    users.push({ id: generateUUID(), name, username, password, role: 'employee', regions });
+                    saveData();
+                    showToast('تمت إضافة الموظف بنجاح.', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('addUserModal')).hide();
+                    document.getElementById('addUserForm').reset();
+                    renderUsersList();
+                } else {
+                    showToast('الرجاء تعبئة جميع الحقول المطلوبة.', 'warning');
+                }
+            });
+
+            // Manage User
+            document.getElementById('saveUserChangesBtn').addEventListener('click', () => {
+                const id = document.getElementById('manageUserId').value;
+                const userIndex = users.findIndex(u => u.id === id);
+                if (userIndex === -1) return;
+
+                const newName = document.getElementById('manageUserName').value;
+                const newUsername = document.getElementById('manageUserUsername').value;
+                const newPassword = document.getElementById('manageUserPassword').value;
+                const newRegions = $('#manageUserRegions').val();
+
+                if (newName && newUsername && newRegions.length > 0) {
+                    const isUsernameTaken = users.some(u => u.username === newUsername && u.id !== id);
+                    if (isUsernameTaken) {
+                        showToast('اسم المستخدم هذا موجود بالفعل.', 'danger');
+                        return;
+                    }
+
+                    users[userIndex].name = newName;
+                    users[userIndex].username = newUsername;
+                    users[userIndex].regions = newRegions;
+                    if (newPassword) {
+                        users[userIndex].password = newPassword;
+                    }
+
+                    saveData();
+                    showToast('تم تحديث بيانات الموظف بنجاح.', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('manageUserModal')).hide();
+                    renderUsersList();
+                } else {
+                    showToast('الرجاء تعبئة جميع الحقول المطلوبة.', 'warning');
+                }
+            });
+
+             // Expand/Collapse All
+            document.getElementById('expandAllBtn').addEventListener('click', () => {
+                $('.collapse').collapse('show');
+            });
+            document.getElementById('collapseAllBtn').addEventListener('click', () => {
+                $('.collapse').collapse('hide');
+            });
+            // Export Excel
+            document.getElementById('exportExcelBtn').addEventListener('click', () => {
+                const header = ['اسم العميل', 'اسم الفرع', 'العنوان', 'المنطقة', 'رابط Google Maps', 'رقم الهاتف', 'البريد الإلكتروني'];
+                const data = clients.map(c => [c.clientName, c.branchName || '', c.address, c.region, c.mapLink || '', c.phone || '', c.email || '']);
+                const ws = XLSX.utils.aoa_to_sheet([header, ...data]);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'العملاء');
+                XLSX.writeFile(wb, 'clients_export.xlsx');
+                showToast('تم تصدير العملاء بنجاح.', 'success');
+            });
+        }
+
+        function handleDarkModeSwitch(event) {
+            const isChecked = event.target.checked;
+            document.body.classList.toggle('dark-mode', isChecked);
+            localStorage.setItem(localStorageKeys.darkMode, isChecked ? 'enabled' : 'disabled');
+            document.getElementById('darkModeSwitchDesktop').checked = isChecked;
+            document.getElementById('darkModeSwitchMobile').checked = isChecked;
+        }
+
+        function setupDarkMode() {
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const isDarkMode = localStorage.getItem(localStorageKeys.darkMode) === 'enabled' || (localStorage.getItem(localStorageKeys.darkMode) === null && prefersDarkScheme.matches);
+
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                const darkModeSwitchDesktop = document.getElementById('darkModeSwitchDesktop');
+                const darkModeSwitchMobile = document.getElementById('darkModeSwitchMobile');
+                if (darkModeSwitchDesktop) darkModeSwitchDesktop.checked = true;
+                if (darkModeSwitchMobile) darkModeSwitchMobile.checked = true;
+            }
+        }
+
+        function generateChartColors(count) {
+            const primaryColors = ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6c757d', '#0dcaf0', '#f8f9fa', '#6610f2'];
+            const colors = [];
+            for (let i = 0; i < count; i++) {
+                colors.push(primaryColors[i % primaryColors.length]);
+            }
+            return colors;
+        }
+
+        // Initialize Flatpickr for all date input fields
+        function setupFlatpickr() {
+            flatpickr('#visitDate', {
+                locale: 'ar',
+                dateFormat: 'Y-m-d',
+                minDate: 'today'
+            });
+            flatpickr('#start-date', {
+                locale: 'ar',
+                dateFormat: 'Y-m-d'
+            });
+            flatpickr('#end-date', {
+                locale: 'ar',
+                dateFormat: 'Y-m-d'
+            });
+        }
+
+        // =============================================
+        //   Application Initialization
+        // =============================================
+        function initAppContent() {
+            hideLoading();
+            const loggedInUser = checkUser();
+            if (loggedInUser) {
+                renderUserSpecificUI(loggedInUser);
+                syncRegions();
+                showPage('dashboard-page');
+                renderDashboardPage();
+            } else {
+                loginPage.classList.remove('d-none');
+            }
+        }
+
+        function initApp() {
+            showLoading();
+            setTimeout(() => {
+                setupDarkMode();
+                initializeUsers();
+                loadData();
+                setupEventListeners();
+                setupFlatpickr();
+                initAppContent();
+            }, 500); // Simulate loading delay
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
